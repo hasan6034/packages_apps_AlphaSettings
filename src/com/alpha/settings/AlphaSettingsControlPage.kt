@@ -1,0 +1,217 @@
+/*
+ * SPDX-FileCopyrightText: 2026 AlphaDroid
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package com.alpha.settings
+
+import android.content.Context
+import android.os.Bundle
+import android.widget.Toast
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.android.settingslib.spa.framework.common.SettingsPageProvider
+import com.android.settingslib.spa.framework.common.SpaEnvironmentFactory
+import com.android.settingslib.spa.framework.compose.HighlightBox
+import com.android.settingslib.spa.framework.compose.LocalNavController
+import com.android.settingslib.spa.search.SearchablePage
+import com.android.settingslib.spa.search.SearchablePage.SearchItem
+import com.android.settingslib.spa.widget.preference.ListPreference
+import com.android.settingslib.spa.widget.preference.ListPreferenceModel
+import com.android.settingslib.spa.widget.preference.ListPreferenceOption
+import com.android.settingslib.spa.widget.preference.Preference
+import com.android.settingslib.spa.widget.preference.PreferenceModel
+import com.android.settingslib.spa.widget.preference.SwitchPreference
+import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
+import com.android.settingslib.spa.widget.scaffold.RegularScaffold
+import com.android.settingslib.spa.widget.ui.Category
+import com.android.settingslib.spa.widget.ui.SettingsBody
+
+data class AlphaControl(
+    val id: String,
+    val title: Int,
+    val summary: (Context) -> String = { "" },
+    val value: AlphaSettingValue? = null,
+    val choices: ((Context) -> List<ListPreferenceOption>)? = null,
+    val route: String? = null,
+    val onClick: ((Context) -> Unit)? = null,
+    val available: (Context) -> Boolean = { true },
+    val enabled: (Context) -> Boolean = { true },
+)
+
+data class AlphaControlGroup(
+    val title: Int,
+    val controls: List<AlphaControl>,
+    val footer: (@Composable (Context, Int) -> Unit)? = null,
+)
+
+data class AlphaSettingsPage(
+    val route: String,
+    val title: Int,
+    val groups: List<AlphaControlGroup>,
+    val observe: (Context, () -> Unit) -> (() -> Unit),
+    val available: (Context) -> Boolean = { true },
+) {
+    init {
+        val ids = groups.flatMap { it.controls }.map { it.id }
+        require(ids.none(String::isBlank) && ids.distinct().size == ids.size)
+    }
+}
+
+internal class AlphaSettingsControlPage(private val page: AlphaSettingsPage) :
+    SettingsPageProvider, SearchablePage {
+    override val name = page.route
+
+    override fun isEnabled(arguments: Bundle?) =
+        page.available(SpaEnvironmentFactory.instance.appContext)
+
+    override fun getTitle(arguments: Bundle?) =
+        getPageTitleForSearch(SpaEnvironmentFactory.instance.appContext)
+
+    override fun getPageTitleForSearch(context: Context) = context.getString(page.title)
+
+    override fun getSearchItems(context: Context): List<SearchItem> =
+        page.groups
+            .flatMap { it.controls }
+            .filter { page.available(context) && it.available(context) }
+            .map { SearchItem(it.id, context.getString(it.title), it.summary(context)) }
+
+    @Composable
+    override fun Page(arguments: Bundle?) {
+        val context = LocalContext.current
+        if (!page.available(context)) {
+            RegularScaffold(title = context.getString(page.title)) {
+                SettingsBody(context.getString(R.string.alpha_setting_unavailable))
+            }
+            return
+        }
+        val lifecycle = LocalLifecycleOwner.current.lifecycle
+        val navigator = LocalNavController.current
+        var revision by remember { mutableIntStateOf(0) }
+        DisposableEffect(context, lifecycle, page) {
+            var stop: (() -> Unit)? = null
+            fun start() {
+                if (stop == null) stop = page.observe(context) { revision++ }
+                revision++
+            }
+            val observer = LifecycleEventObserver { _, event ->
+                when (event) {
+                    Lifecycle.Event.ON_START -> start()
+                    Lifecycle.Event.ON_RESUME -> revision++
+                    Lifecycle.Event.ON_STOP -> {
+                        stop?.invoke()
+                        stop = null
+                    }
+                    else -> Unit
+                }
+            }
+            lifecycle.addObserver(observer)
+            if (lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)) start()
+            onDispose {
+                lifecycle.removeObserver(observer)
+                stop?.invoke()
+            }
+        }
+        val currentRevision = revision
+        RegularScaffold(title = context.getString(page.title)) {
+            for (group in page.groups) {
+                val rows = group.controls.filter { it.available(context) }
+                if (rows.isNotEmpty())
+                    key(group.title) {
+                        Category(title = context.getString(group.title)) {
+                            for (row in rows) key(row.id) {
+                                val value = row.value
+                                val selected = value?.read?.invoke(context) ?: 0
+                                val title = context.getString(row.title)
+                                fun write(next: Int) {
+                                    if (!row.available(context) || !row.enabled(context)) return
+                                    val success =
+                                        runCatching { value?.write?.invoke(context, next) == true }
+                                            .getOrDefault(false)
+                                    revision++
+                                    if (!success)
+                                        Toast.makeText(
+                                                context,
+                                                R.string.alpha_setting_write_failed,
+                                                Toast.LENGTH_SHORT,
+                                            )
+                                            .show()
+                                }
+                                HighlightBox(row.id) {
+                                    when {
+                                        value == null ->
+                                            Preference(
+                                                object : PreferenceModel {
+                                                    override val title = title
+                                                    override val summary = { row.summary(context) }
+                                                    override val enabled = { row.enabled(context) }
+                                                    override val onClick = {
+                                                        if (
+                                                            row.available(context) &&
+                                                                row.enabled(context)
+                                                        ) {
+                                                            row.route?.let {
+                                                                navigator.navigate(it)
+                                                            } ?: row.onClick?.invoke(context)
+                                                        }
+                                                        Unit
+                                                    }
+                                                }
+                                            )
+                                        row.choices != null -> {
+                                            val options = row.choices.invoke(context)
+                                            val selection =
+                                                remember(selected) { mutableIntStateOf(selected) }
+                                            ListPreference(
+                                                object : ListPreferenceModel {
+                                                    override val title = title
+                                                    override val enabled = { row.enabled(context) }
+                                                    override val options = options
+                                                    override val selectedId = selection
+                                                    override val onIdSelected: (Int) -> Unit =
+                                                        { next ->
+                                                            if (
+                                                                row.choices.invoke(context).any {
+                                                                    it.id == next
+                                                                }
+                                                            ) {
+                                                                write(next)
+                                                            }
+                                                        }
+                                                }
+                                            )
+                                        }
+                                        else ->
+                                            SwitchPreference(
+                                                object : SwitchPreferenceModel {
+                                                    override val title = title
+                                                    override val summary = { row.summary(context) }
+                                                    override val checked = { selected != 0 }
+                                                    override val changeable = {
+                                                        row.enabled(context)
+                                                    }
+                                                    override val onCheckedChange:
+                                                        (Boolean) -> Unit =
+                                                        {
+                                                            write(if (it) 1 else 0)
+                                                        }
+                                                }
+                                            )
+                                    }
+                                }
+                            }
+                            group.footer?.invoke(context, currentRevision)
+                        }
+                    }
+            }
+        }
+    }
+}

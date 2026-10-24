@@ -16,6 +16,7 @@ data class AlphaSettingsSection(
     val icon: ImageVector,
     val onClick: (Context) -> Unit,
     val isAvailable: (Context) -> Boolean = { true },
+    val route: String? = null,
 )
 
 internal class AlphaSettingsRegistry(sections: List<AlphaSettingsSection>) {

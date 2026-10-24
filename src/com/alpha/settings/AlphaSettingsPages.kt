@@ -13,6 +13,7 @@ import androidx.compose.ui.res.stringResource
 import com.android.settingslib.spa.framework.common.SettingsPageProvider
 import com.android.settingslib.spa.framework.common.SpaEnvironmentFactory
 import com.android.settingslib.spa.framework.compose.HighlightBox
+import com.android.settingslib.spa.framework.compose.LocalNavController
 import com.android.settingslib.spa.search.SearchablePage
 import com.android.settingslib.spa.search.SearchablePage.SearchItem
 import com.android.settingslib.spa.widget.preference.Preference
@@ -24,9 +25,24 @@ import com.android.settingslib.spa.widget.ui.SettingsIcon
 object AlphaSettingsPages {
     const val HOME = "AlphaSettings"
     const val MENU_KEY = "top_level_alpha"
+    const val BUTTONS = "AlphaButtons"
+    const val POWER_MENU = "AlphaPowerMenu"
+    const val STATUS_BAR = "AlphaStatusBar"
+    const val NETWORK_TRAFFIC = "AlphaNetworkTraffic"
+    const val STATUS_ICONS = "AlphaStatusIcons"
 
-    fun create(sections: List<AlphaSettingsSection>): List<SettingsPageProvider> =
-        listOf(AlphaSettingsHomePage(AlphaSettingsRegistry(sections)))
+    fun owns(route: String): Boolean =
+        route in setOf(HOME, BUTTONS, POWER_MENU, STATUS_BAR, NETWORK_TRAFFIC, STATUS_ICONS)
+
+    fun create(
+        sections: List<AlphaSettingsSection>,
+        pages: List<AlphaSettingsPage> = emptyList(),
+    ): List<SettingsPageProvider> {
+        require(pages.map { it.route }.distinct().size == pages.size)
+        require(pages.none { it.route == HOME })
+        return listOf(AlphaSettingsHomePage(AlphaSettingsRegistry(sections))) +
+            pages.map(::AlphaSettingsControlPage)
+    }
 }
 
 private class AlphaSettingsHomePage(private val registry: AlphaSettingsRegistry) :
@@ -41,16 +57,25 @@ private class AlphaSettingsHomePage(private val registry: AlphaSettingsRegistry)
 
     override fun getSearchItems(context: Context): List<SearchItem> =
         // The hub result has no row to highlight; section results target their stable IDs.
-        listOf(SearchItem("", getPageTitleForSearch(context),
-            context.getString(R.string.alpha_settings_summary))) +
+        listOf(
+            SearchItem(
+                "",
+                getPageTitleForSearch(context),
+                context.getString(R.string.alpha_settings_summary),
+            )
+        ) +
             registry.availableSections(context).map { section ->
-                SearchItem(section.id, context.getString(section.title),
-                    context.getString(section.summary))
+                SearchItem(
+                    section.id,
+                    context.getString(section.title),
+                    context.getString(section.summary),
+                )
             }
 
     @Composable
     override fun Page(arguments: Bundle?) {
         val context = LocalContext.current
+        val navigator = LocalNavController.current
         val sections = registry.availableSections(context)
         RegularScaffold(
             title = stringResource(R.string.alpha_settings_title),
@@ -60,16 +85,20 @@ private class AlphaSettingsHomePage(private val registry: AlphaSettingsRegistry)
                 for (section in sections) {
                     key(section.id) {
                         HighlightBox(section.id) {
-                            Preference(object : PreferenceModel {
-                                override val title = context.getString(section.title)
-                                override val summary = { context.getString(section.summary) }
-                                override val icon = @Composable {
-                                    SettingsIcon(imageVector = section.icon)
+                            Preference(
+                                object : PreferenceModel {
+                                    override val title = context.getString(section.title)
+                                    override val summary = { context.getString(section.summary) }
+                                    override val icon =
+                                        @Composable { SettingsIcon(imageVector = section.icon) }
+                                    override val onClick = {
+                                        if (section.isAvailable(context)) {
+                                            section.route?.let { navigator.navigate(it) }
+                                                ?: section.onClick(context)
+                                        }
+                                    }
                                 }
-                                override val onClick = {
-                                    if (section.isAvailable(context)) section.onClick(context)
-                                }
-                            })
+                            )
                         }
                     }
                 }
