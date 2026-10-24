@@ -1,0 +1,22 @@
+// SPDX-FileCopyrightText: 2026 AlphaDroid
+// SPDX-License-Identifier: Apache-2.0
+package {
+    default_applicable_licenses: ["AlphaSettings_license"],
+}
+
+license {
+    name: "AlphaSettings_license",
+    visibility: [":__subpackages__"],
+    license_kinds: ["SPDX-license-identifier-Apache-2.0"],
+    license_text: ["NOTICE"],
+}
+
+android_library {
+    name: "AlphaSettingsLib",
+    manifest: "AndroidManifest.xml",
+    srcs: ["src/**/*.kt"],
+    resource_dirs: ["res"],
+    use_resource_processor: true,
+    static_libs: ["SpaLib", "Spa-search"],
+    kotlincflags: ["-Xjvm-default=all"],
+}

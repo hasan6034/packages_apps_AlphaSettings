@@ -1,0 +1,79 @@
+/*
+ * SPDX-FileCopyrightText: 2026 AlphaDroid
+ * SPDX-License-Identifier: Apache-2.0
+ */
+package com.alpha.settings
+
+import android.content.Context
+import android.os.Bundle
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.key
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.android.settingslib.spa.framework.common.SettingsPageProvider
+import com.android.settingslib.spa.framework.common.SpaEnvironmentFactory
+import com.android.settingslib.spa.framework.compose.HighlightBox
+import com.android.settingslib.spa.search.SearchablePage
+import com.android.settingslib.spa.search.SearchablePage.SearchItem
+import com.android.settingslib.spa.widget.preference.Preference
+import com.android.settingslib.spa.widget.preference.PreferenceModel
+import com.android.settingslib.spa.widget.scaffold.RegularScaffold
+import com.android.settingslib.spa.widget.ui.Category
+import com.android.settingslib.spa.widget.ui.SettingsIcon
+
+object AlphaSettingsPages {
+    const val HOME = "AlphaSettings"
+    const val MENU_KEY = "top_level_alpha"
+
+    fun create(sections: List<AlphaSettingsSection>): List<SettingsPageProvider> =
+        listOf(AlphaSettingsHomePage(AlphaSettingsRegistry(sections)))
+}
+
+private class AlphaSettingsHomePage(private val registry: AlphaSettingsRegistry) :
+    SettingsPageProvider, SearchablePage {
+    override val name = AlphaSettingsPages.HOME
+
+    override fun getTitle(arguments: Bundle?): String =
+        getPageTitleForSearch(SpaEnvironmentFactory.instance.appContext)
+
+    override fun getPageTitleForSearch(context: Context): String =
+        context.getString(R.string.alpha_settings_title)
+
+    override fun getSearchItems(context: Context): List<SearchItem> =
+        // The hub result has no row to highlight; section results target their stable IDs.
+        listOf(SearchItem("", getPageTitleForSearch(context),
+            context.getString(R.string.alpha_settings_summary))) +
+            registry.availableSections(context).map { section ->
+                SearchItem(section.id, context.getString(section.title),
+                    context.getString(section.summary))
+            }
+
+    @Composable
+    override fun Page(arguments: Bundle?) {
+        val context = LocalContext.current
+        val sections = registry.availableSections(context)
+        RegularScaffold(
+            title = stringResource(R.string.alpha_settings_title),
+            isFirstLayerPageWhenEmbedded = true,
+        ) {
+            Category {
+                for (section in sections) {
+                    key(section.id) {
+                        HighlightBox(section.id) {
+                            Preference(object : PreferenceModel {
+                                override val title = context.getString(section.title)
+                                override val summary = { context.getString(section.summary) }
+                                override val icon = @Composable {
+                                    SettingsIcon(imageVector = section.icon)
+                                }
+                                override val onClick = {
+                                    if (section.isAvailable(context)) section.onClick(context)
+                                }
+                            })
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
