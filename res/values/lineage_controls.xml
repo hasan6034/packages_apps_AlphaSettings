@@ -166,6 +166,8 @@
     <string name="alpha_los_backlight_disabled">Disabled</string>
     <string name="alpha_los_backlight_enabled">Enabled</string>
     <string name="alpha_los_keyboard">Keyboard</string>
+    <string name="alpha_los_lights">Lights</string>
+    <string name="alpha_los_lights_summary">Notification and battery lights</string>
     <string name="alpha_los_backlight_enabled_for">Enabled for <xliff:g id="timeout">%s</xliff:g></string>
     <plurals name="alpha_los_seconds">
         <item quantity="one"><xliff:g id="count">%d</xliff:g> second</item>
