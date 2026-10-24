@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- SPDX-FileCopyrightText: 2026 AlphaDroid
      SPDX-License-Identifier: Apache-2.0 -->
-<resources>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
     <string name="alpha_setting_write_failed">Could not save this setting. Please try again.</string>
     <string name="alpha_los_power_ends_call">Power button ends calls</string>
     <string name="alpha_los_edge_long_swipe">Long back swipe action</string>
@@ -45,7 +45,6 @@
     <string name="alpha_los_volume_panel">Volume panel position</string>
     <string name="alpha_los_left">Left</string>
     <string name="alpha_los_right">Right</string>
-    <string name="alpha_los_navigation">Navigation and shortcuts</string>
     <string name="alpha_los_system_navigation">System navigation</string>
     <string name="alpha_los_partial_screenshot">Partial screenshot</string>
     <string name="alpha_los_partial_screenshot_summary">Use Power and Volume down to select an area of the screen</string>
@@ -127,4 +126,49 @@
     <string name="alpha_los_rotate">Rotation lock</string>
     <string name="alpha_los_work_profile">Work profile</string>
     <string name="alpha_setting_unavailable">Not available for this user.</string>
+    <string name="alpha_los_hardware_buttons">Hardware buttons</string>
+    <string name="alpha_los_disable_navkeys">Enable on-screen nav bar</string>
+    <string name="alpha_los_disable_navkeys_summary">Enable on-screen navigation bar and disable hardware buttons</string>
+    <string name="alpha_los_swap_keys">Swap capacitive buttons</string>
+    <string name="alpha_los_swap_keys_summary">Swap the order of recents and back buttons</string>
+    <string name="alpha_los_backlight">Backlight</string>
+    <string name="alpha_los_navigation_bar">Navigation bar</string>
+    <string name="alpha_los_taskbar">Enable taskbar</string>
+    <string name="alpha_los_nav_back_long_press">Back long press action</string>
+    <string name="alpha_los_nav_home_long_press">Home long press action</string>
+    <string name="alpha_los_nav_home_double_tap">Home double tap action</string>
+    <string name="alpha_los_nav_recents_long_press">Recents long press action</string>
+    <string name="alpha_los_home_button">Home button</string>
+    <string name="alpha_los_back_button">Back button</string>
+    <string name="alpha_los_menu_button">Menu button</string>
+    <string name="alpha_los_search_button">Search button</string>
+    <string name="alpha_los_recents_button">Recents button</string>
+    <string name="alpha_los_camera_button">Camera button</string>
+    <string name="alpha_los_wake">Wake device</string>
+    <string name="alpha_los_answer_call">Answer call</string>
+    <string name="alpha_los_home_answer_call_summary">Answer incoming calls by pressing the home button</string>
+    <string name="alpha_los_short_press">Short press action</string>
+    <string name="alpha_los_long_press">Long press action</string>
+    <string name="alpha_los_double_tap">Double tap action</string>
+    <string name="alpha_los_screen_peek">Screen peek</string>
+    <string name="alpha_los_screen_peek_summary">A half press will keep the screen on only while the button is held down</string>
+    <string name="alpha_los_launch_camera">Launch camera</string>
+    <string name="alpha_los_launch_camera_summary">A longpress and release will launch camera</string>
+    <string name="alpha_los_extras">Extras</string>
+    <string name="alpha_los_additional_buttons">Additional buttons</string>
+    <string name="alpha_los_illuminate_buttons">Illuminate buttons</string>
+    <string name="alpha_los_illuminate_only_pressed">Illuminate buttons only when pressed</string>
+    <string name="alpha_los_illuminate_keyboard">Illuminate keyboard</string>
+    <string name="alpha_los_button_brightness">Button brightness</string>
+    <string name="alpha_los_keyboard_brightness">Keyboard brightness</string>
+    <string name="alpha_los_backlight_timeout">Illumination timeout</string>
+    <string name="alpha_los_backlight_unlimited">Don\'t turn off</string>
+    <string name="alpha_los_backlight_disabled">Disabled</string>
+    <string name="alpha_los_backlight_enabled">Enabled</string>
+    <string name="alpha_los_keyboard">Keyboard</string>
+    <string name="alpha_los_backlight_enabled_for">Enabled for <xliff:g id="timeout">%s</xliff:g></string>
+    <plurals name="alpha_los_seconds">
+        <item quantity="one"><xliff:g id="count">%d</xliff:g> second</item>
+        <item quantity="other"><xliff:g id="count">%d</xliff:g> seconds</item>
+    </plurals>
 </resources>

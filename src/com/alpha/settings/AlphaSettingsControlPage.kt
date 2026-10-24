@@ -29,6 +29,8 @@ import com.android.settingslib.spa.widget.preference.ListPreferenceModel
 import com.android.settingslib.spa.widget.preference.ListPreferenceOption
 import com.android.settingslib.spa.widget.preference.Preference
 import com.android.settingslib.spa.widget.preference.PreferenceModel
+import com.android.settingslib.spa.widget.preference.SliderPreference
+import com.android.settingslib.spa.widget.preference.SliderPreferenceModel
 import com.android.settingslib.spa.widget.preference.SwitchPreference
 import com.android.settingslib.spa.widget.preference.SwitchPreferenceModel
 import com.android.settingslib.spa.widget.scaffold.RegularScaffold
@@ -41,6 +43,8 @@ data class AlphaControl(
     val summary: (Context) -> String = { "" },
     val value: AlphaSettingValue? = null,
     val choices: ((Context) -> List<ListPreferenceOption>)? = null,
+    /** A slider over this range instead of a switch; the value is written when a drag ends. */
+    val range: IntRange? = null,
     val route: String? = null,
     val onClick: ((Context) -> Unit)? = null,
     val available: (Context) -> Boolean = { true },
@@ -185,6 +189,24 @@ internal class AlphaSettingsControlPage(private val page: AlphaSettingsPage) :
                                                             ) {
                                                                 write(next)
                                                             }
+                                                        }
+                                                }
+                                            )
+                                        }
+                                        row.range != null -> {
+                                            var position by
+                                                remember(selected) { mutableIntStateOf(selected) }
+                                            SliderPreference(
+                                                object : SliderPreferenceModel {
+                                                    override val title = title
+                                                    override val initValue = selected
+                                                    override val valueRange: IntRange = row.range
+                                                    override val onValueChange: (Int) -> Unit = {
+                                                        position = it
+                                                    }
+                                                    override val onValueChangeFinished: () -> Unit =
+                                                        {
+                                                            write(position)
                                                         }
                                                 }
                                             )

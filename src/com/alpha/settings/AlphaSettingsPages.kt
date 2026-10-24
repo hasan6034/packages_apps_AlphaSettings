@@ -26,13 +26,23 @@ object AlphaSettingsPages {
     const val HOME = "AlphaSettings"
     const val MENU_KEY = "top_level_alpha"
     const val BUTTONS = "AlphaButtons"
+    const val BUTTON_BACKLIGHT = "AlphaButtonBacklight"
     const val POWER_MENU = "AlphaPowerMenu"
     const val STATUS_BAR = "AlphaStatusBar"
     const val NETWORK_TRAFFIC = "AlphaNetworkTraffic"
     const val STATUS_ICONS = "AlphaStatusIcons"
 
     fun owns(route: String): Boolean =
-        route in setOf(HOME, BUTTONS, POWER_MENU, STATUS_BAR, NETWORK_TRAFFIC, STATUS_ICONS)
+        route in
+            setOf(
+                HOME,
+                BUTTONS,
+                BUTTON_BACKLIGHT,
+                POWER_MENU,
+                STATUS_BAR,
+                NETWORK_TRAFFIC,
+                STATUS_ICONS,
+            )
 
     fun create(
         sections: List<AlphaSettingsSection>,
