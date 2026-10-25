@@ -47,7 +47,7 @@
     <string name="alpha_los_right">Right</string>
     <string name="alpha_los_system_navigation">System navigation</string>
     <string name="alpha_los_partial_screenshot">Partial screenshot</string>
-    <string name="alpha_los_partial_screenshot_summary">Use Power and Volume down to select an area of the screen</string>
+    <string name="alpha_los_partial_screenshot_summary">Press Power and Volume down briefly to select an area of the screen. Hold them for a full screenshot.</string>
     <string name="alpha_los_layout">Layout</string>
     <string name="alpha_los_split">Split dock</string>
     <string name="alpha_los_vertical">Vertical stack</string>
