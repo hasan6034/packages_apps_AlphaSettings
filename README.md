@@ -4,8 +4,8 @@ AlphaDroid's Compose settings library, hosted by Settings through SPA. This is t
 integration skeleton; the style-specific hub compositions and feature pages follow separately.
 
 `AlphaSettingsPages.create()` takes section descriptors with host callbacks. Settings owns
-legacy destinations; this library does not depend on Settings-core or its R class. The current
-Visuals destination opens the existing Display appearance section without changing its owner.
+legacy destinations; this library does not depend on Settings-core or its R class. Visuals opens
+the Alpha Visuals app, as the Dashboard homepage's Visuals card does.
 The same available sections feed the page and per-row SPA search.
 
 The first hub uses the shared grouped layout and the selected style's materials. It has no
