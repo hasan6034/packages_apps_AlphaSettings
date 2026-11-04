@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_qs_summary">Layout, quick pulldown and brightness controls</string>
+    <string name="alpha_qs_layout">Layout</string>
+    <string name="alpha_qs_layout_search">Current, Control centre or Classic</string>
+    <string name="alpha_qs_current">Current</string>
+    <string name="alpha_qs_current_description">Small and wide tiles in one grid</string>
+    <string name="alpha_qs_control_centre">Control centre</string>
+    <string name="alpha_qs_control_centre_description">Resizable controls and media above a separate tile grid</string>
+    <string name="alpha_qs_classic">Classic</string>
+    <string name="alpha_qs_classic_description">Uniform small tiles with a compact media player</string>
+    <string name="alpha_qs_editor_hint">Use the pencil in Quick settings to preview and arrange this layout. Each layout keeps its own arrangement.</string>
+    <string name="alpha_qs_controls_hint">Add, move and resize brightness and volume controls in the Quick settings editor.</string>
+</resources>
