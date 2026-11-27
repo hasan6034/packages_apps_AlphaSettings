@@ -83,7 +83,12 @@
     <string name="alpha_los_bugreport_summary">Available to administrators with developer options enabled</string>
     <string name="alpha_los_restart">Restart</string>
     <string name="alpha_los_advanced_restart">Advanced restart</string>
-    <string name="alpha_los_advanced_restart_summary">Show the available recovery and bootloader destinations when the device is unlocked</string>
+    <string name="alpha_los_advanced_restart_summary">Show the available recovery, bootloader and SystemUI restarts</string>
+    <string name="alpha_los_advanced_restart_secured">On the lock screen</string>
+    <string name="alpha_los_advanced_restart_secured_summary">Offer them while the phone is locked too. Restarting the phone still asks for your PIN, pattern or password.</string>
+    <string name="alpha_los_lock_screen">Lock screen</string>
+    <string name="alpha_los_lockscreen_power_menu">Power menu on the lock screen</string>
+    <string name="alpha_los_lockscreen_power_menu_summary">When off, the power button doesn\'t open the power menu while the phone is locked with a PIN, pattern or password</string>
     <string name="alpha_los_network_traffic">Network traffic</string>
     <string name="alpha_los_icons">System icons</string>
     <string name="alpha_los_clock">Clock</string>
