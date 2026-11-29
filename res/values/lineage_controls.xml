@@ -60,7 +60,6 @@
     <string name="alpha_los_volume_panel_layout">Volume panel layout</string>
     <string name="alpha_los_volume_standard">Standard</string>
     <string name="alpha_los_volume_oblique">Oblique</string>
-    <string name="alpha_los_volume_wheel">Spine &amp; wheel</string>
     <string name="alpha_los_volume_annex">Spine &amp; annex</string>
     <string name="alpha_los_system_navigation">System navigation</string>
     <string name="alpha_los_partial_screenshot">Partial screenshot</string>
