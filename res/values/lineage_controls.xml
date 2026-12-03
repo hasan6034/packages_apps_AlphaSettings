@@ -61,6 +61,9 @@
     <string name="alpha_los_volume_standard">Standard</string>
     <string name="alpha_los_volume_oblique">Oblique</string>
     <string name="alpha_los_volume_annex">Spine &amp; annex</string>
+    <string name="alpha_los_volume_bento">Pocket bento</string>
+    <string name="alpha_los_volume_canopy">Top canopy</string>
+    <string name="alpha_los_volume_duo">Duo rail</string>
     <string name="alpha_los_system_navigation">System navigation</string>
     <string name="alpha_los_partial_screenshot">Partial screenshot</string>
     <string name="alpha_los_partial_screenshot_summary">Press Power and Volume down briefly to select an area of the screen. Hold them for a full screenshot.</string>
