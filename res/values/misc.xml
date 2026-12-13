@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_misc_title">Miscellaneous</string>
+    <string name="alpha_misc_summary">Game space and sidebar</string>
+    <string name="alpha_misc_system">System</string>
+    <string name="alpha_misc_game_space">Game space</string>
+    <string name="alpha_misc_game_space_summary">Extra features for immersive gaming experience</string>
+    <string name="alpha_misc_sidebar">Sidebar</string>
+    <string name="alpha_misc_sidebar_summary">Quickly open apps in a floating window</string>
+</resources>

@@ -28,6 +28,7 @@ object AlphaSettingsPages {
     const val BUTTONS = "AlphaButtons"
     const val BUTTON_BACKLIGHT = "AlphaButtonBacklight"
     const val LIGHTS = "AlphaLights"
+    const val MISC = "AlphaMisc"
     const val POWER_MENU = "AlphaPowerMenu"
     const val QUICK_SETTINGS = "AlphaQuickSettings"
     const val STATUS_BAR = "AlphaStatusBar"
@@ -41,6 +42,7 @@ object AlphaSettingsPages {
                 BUTTONS,
                 BUTTON_BACKLIGHT,
                 LIGHTS,
+                MISC,
                 POWER_MENU,
                 STATUS_BAR,
                 QUICK_SETTINGS,
