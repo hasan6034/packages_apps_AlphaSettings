@@ -5,6 +5,7 @@
 package com.alpha.settings
 
 import android.content.Context
+import android.icu.text.NumberFormat
 import android.os.Bundle
 import android.widget.Toast
 import androidx.compose.runtime.Composable
@@ -43,13 +44,25 @@ data class AlphaControl(
     val summary: (Context) -> String = { "" },
     val value: AlphaSettingValue? = null,
     val choices: ((Context) -> List<ListPreferenceOption>)? = null,
-    /** A slider over this range instead of a switch; the value is written when a drag ends. */
+    /**
+     * A slider over this range instead of a switch, with buttons that step it. The value is written
+     * when a drag ends or a button moves it.
+     */
     val range: IntRange? = null,
+    /** The slider's value as the row shows it, such as [percentText]. */
+    val valueText: ((Context, Int) -> String)? = null,
+    /** The value the slider's reset button returns to; none without it. */
+    val default: ((Context) -> Int)? = null,
     val route: String? = null,
     val onClick: ((Context) -> Unit)? = null,
     val available: (Context) -> Boolean = { true },
     val enabled: (Context) -> Boolean = { true },
 )
+
+/** A share in percent, as the locale writes it. */
+fun percentText(context: Context, value: Int): String =
+    NumberFormat.getPercentInstance(context.resources.configuration.locales[0])
+        .format(value / 100.0)
 
 data class AlphaControlGroup(
     val title: Int,
@@ -196,11 +209,18 @@ internal class AlphaSettingsControlPage(private val page: AlphaSettingsPage) :
                                         row.range != null -> {
                                             var position by
                                                 remember(selected) { mutableIntStateOf(selected) }
+                                            val format = row.valueText
+                                            val reset = row.default?.invoke(context)
                                             SliderPreference(
                                                 object : SliderPreferenceModel {
                                                     override val title = title
                                                     override val initValue = selected
                                                     override val valueRange: IntRange = row.range
+                                                    override val valueText: ((Int) -> String)? =
+                                                        if (format == null) null
+                                                        else { value -> format(context, value) }
+                                                    override val defaultValue = reset
+                                                    override val stepButtons = true
                                                     override val onValueChange: (Int) -> Unit = {
                                                         position = it
                                                     }
