@@ -13,6 +13,6 @@
     <string name="alpha_smart_pixels_summary_on">On, %1$d%% of the pixels off</string>
     <string name="alpha_smart_pixels_summary_off">Off</string>
     <string name="alpha_smart_pixels_enable">Use Smart Pixels</string>
-    <string name="alpha_smart_pixels_enable_summary">Turns off %1$d%% of the screen\'s pixels to save power. The fingerprint sensor\'s area stays lit while it\'s in use.</string>
+    <string name="alpha_smart_pixels_enable_summary">Turns off pixels across the screen in an even pattern to save power. The fingerprint sensor\'s area stays lit while it\'s in use.</string>
     <string name="alpha_smart_pixels_percent">Pixels turned off</string>
 </resources>
