@@ -31,6 +31,7 @@ object AlphaSettingsPages {
     const val MISC = "AlphaMisc"
     const val POWER_MENU = "AlphaPowerMenu"
     const val QUICK_SETTINGS = "AlphaQuickSettings"
+    const val SMART_PIXELS = "AlphaSmartPixels"
     const val STATUS_BAR = "AlphaStatusBar"
     const val NETWORK_TRAFFIC = "AlphaNetworkTraffic"
     const val STATUS_ICONS = "AlphaStatusIcons"
@@ -46,6 +47,7 @@ object AlphaSettingsPages {
                 POWER_MENU,
                 STATUS_BAR,
                 QUICK_SETTINGS,
+                SMART_PIXELS,
                 NETWORK_TRAFFIC,
                 STATUS_ICONS,
             )
