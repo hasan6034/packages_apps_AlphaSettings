@@ -102,6 +102,12 @@
     <string name="alpha_los_battery">Battery</string>
     <string name="alpha_los_battery_style">Battery style</string>
     <string name="alpha_los_landscape">Landscape icon</string>
+    <string name="alpha_los_capsule">Capsule</string>
+    <string name="alpha_los_portrait">Portrait</string>
+    <string name="alpha_los_segmented">Segmented</string>
+    <string name="alpha_los_arc">Arc</string>
+    <string name="alpha_los_slim_bar">Slim bar</string>
+    <string name="alpha_los_filled_circle">Filled circle</string>
     <string name="alpha_los_circle">Circle</string>
     <string name="alpha_los_dotted_circle">Dotted circle</string>
     <string name="alpha_los_text">Text</string>
