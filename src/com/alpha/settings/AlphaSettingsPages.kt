@@ -52,6 +52,16 @@ object AlphaSettingsPages {
                 STATUS_ICONS,
             )
 
+    /**
+     * Opens what the row [itemKey] of the page [route] opens when tapped, for a search result whose
+     * row only leads to another screen, such as Alpha Visuals. Returns false when the result belongs
+     * on the page itself.
+     */
+    fun openSearchResult(context: Context, route: String, itemKey: String): Boolean =
+        (SpaEnvironmentFactory.instance.pageProviderRepository.value.getProviderOrNull(route)
+                as? SearchResultLinks)
+            ?.openFromSearch(context, itemKey) == true
+
     fun create(
         sections: List<AlphaSettingsSection>,
         pages: List<AlphaSettingsPage> = emptyList(),
@@ -63,9 +73,23 @@ object AlphaSettingsPages {
     }
 }
 
+/** A page whose rows may lead off it, so that their search results can go straight there. */
+internal interface SearchResultLinks {
+    /** Opens what the row [itemKey] opens if it leads off the page; false if it doesn't. */
+    fun openFromSearch(context: Context, itemKey: String): Boolean
+}
+
 private class AlphaSettingsHomePage(private val registry: AlphaSettingsRegistry) :
-    SettingsPageProvider, SearchablePage {
+    SettingsPageProvider, SearchablePage, SearchResultLinks {
     override val name = AlphaSettingsPages.HOME
+
+    override fun openFromSearch(context: Context, itemKey: String): Boolean {
+        val section =
+            registry.availableSections(context).firstOrNull { it.id == itemKey && it.route == null }
+                ?: return false
+        section.onClick(context)
+        return true
+    }
 
     override fun getTitle(arguments: Bundle?): String =
         getPageTitleForSearch(SpaEnvironmentFactory.instance.appContext)

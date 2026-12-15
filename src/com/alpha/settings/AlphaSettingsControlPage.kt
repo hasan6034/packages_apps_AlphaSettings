@@ -86,8 +86,19 @@ data class AlphaSettingsPage(
 }
 
 internal class AlphaSettingsControlPage(private val page: AlphaSettingsPage) :
-    SettingsPageProvider, SearchablePage {
+    SettingsPageProvider, SearchablePage, SearchResultLinks {
     override val name = page.route
+
+    override fun openFromSearch(context: Context, itemKey: String): Boolean {
+        val row = page.groups.flatMap { it.controls }.firstOrNull { it.id == itemKey }
+        val open = row?.onClick
+        if (open == null || row.value != null || row.route != null) return false
+        if (!page.available(context) || !row.available(context) || !row.enabled(context)) {
+            return false
+        }
+        open(context)
+        return true
+    }
 
     override fun isEnabled(arguments: Bundle?) =
         page.available(SpaEnvironmentFactory.instance.appContext)
