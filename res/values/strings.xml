@@ -5,6 +5,6 @@
     <string name="alpha_settings_title">AlphaSettings</string>
     <string name="alpha_settings_summary">Personalize AlphaDroid</string>
     <string name="alpha_settings_visuals_title">Visuals</string>
-    <string name="alpha_settings_visuals_summary">Style, colours and shapes</string>
+    <string name="alpha_settings_visuals_summary">Theme, layouts and status bar icons</string>
     <string name="alpha_settings_menu_key" translatable="false">top_level_alpha</string>
 </resources>
