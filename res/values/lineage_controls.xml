@@ -75,7 +75,6 @@
     <string name="alpha_los_horizontal">Strip</string>
     <string name="alpha_los_honeycomb">Hex</string>
     <string name="alpha_los_power_menu_labels">Show labels</string>
-    <string name="alpha_los_power_menu_labels_summary">When off, each action shows its icon alone</string>
     <string name="alpha_los_layout_preview">Layout preview: %1$s</string>
     <string name="alpha_los_screenshot">Screenshot</string>
     <string name="alpha_los_airplane">Airplane mode</string>

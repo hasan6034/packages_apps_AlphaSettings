@@ -57,6 +57,8 @@ data class AlphaControl(
     val onClick: ((Context) -> Unit)? = null,
     val available: (Context) -> Boolean = { true },
     val enabled: (Context) -> Boolean = { true },
+    /** Names of settings this row now leads to, so that search still finds them here. */
+    val searchKeywords: List<Int> = emptyList(),
 )
 
 /** A share in percent, as the locale writes it. */
@@ -99,7 +101,16 @@ internal class AlphaSettingsControlPage(private val page: AlphaSettingsPage) :
         page.groups
             .flatMap { it.controls }
             .filter { page.available(context) && it.available(context) }
-            .map { SearchItem(it.id, context.getString(it.title), it.summary(context)) }
+            .map { control ->
+                SearchItem(
+                    control.id,
+                    context.getString(control.title),
+                    (listOf(control.summary(context)) +
+                            control.searchKeywords.map(context::getString))
+                        .filter { it.isNotEmpty() }
+                        .joinToString(", "),
+                )
+            }
 
     @Composable
     override fun Page(arguments: Bundle?) {
@@ -148,6 +159,11 @@ internal class AlphaSettingsControlPage(private val page: AlphaSettingsPage) :
                                 val value = row.value
                                 val selected = value?.read?.invoke(context) ?: 0
                                 val title = context.getString(row.title)
+                                // Read while composing: a preference's lambdas are remembered by
+                                // what they capture, so one that read the setting itself would
+                                // keep its first answer when the page refreshes.
+                                val rowSummary = row.summary(context)
+                                val rowEnabled = row.enabled(context)
                                 fun write(next: Int) {
                                     if (!row.available(context) || !row.enabled(context)) return
                                     val success =
@@ -168,8 +184,8 @@ internal class AlphaSettingsControlPage(private val page: AlphaSettingsPage) :
                                             Preference(
                                                 object : PreferenceModel {
                                                     override val title = title
-                                                    override val summary = { row.summary(context) }
-                                                    override val enabled = { row.enabled(context) }
+                                                    override val summary = { rowSummary }
+                                                    override val enabled = { rowEnabled }
                                                     override val onClick = {
                                                         if (
                                                             row.available(context) &&
@@ -190,7 +206,7 @@ internal class AlphaSettingsControlPage(private val page: AlphaSettingsPage) :
                                             ListPreference(
                                                 object : ListPreferenceModel {
                                                     override val title = title
-                                                    override val enabled = { row.enabled(context) }
+                                                    override val enabled = { rowEnabled }
                                                     override val options = options
                                                     override val selectedId = selection
                                                     override val onIdSelected: (Int) -> Unit =
@@ -235,11 +251,9 @@ internal class AlphaSettingsControlPage(private val page: AlphaSettingsPage) :
                                             SwitchPreference(
                                                 object : SwitchPreferenceModel {
                                                     override val title = title
-                                                    override val summary = { row.summary(context) }
+                                                    override val summary = { rowSummary }
                                                     override val checked = { selected != 0 }
-                                                    override val changeable = {
-                                                        row.enabled(context)
-                                                    }
+                                                    override val changeable = { rowEnabled }
                                                     override val onCheckedChange:
                                                         (Boolean) -> Unit =
                                                         {
