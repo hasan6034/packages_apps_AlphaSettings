@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_glance_title">At a glance</string>
+    <string name="alpha_glance_summary">Weather, events, alarms and media at the top of the home screen</string>
+    <string name="alpha_glance_weather">Weather</string>
+    <string name="alpha_glance_weather_source">Weather source</string>
+    <string name="alpha_glance_weather_off">Off</string>
+    <string name="alpha_glance_weather_omnijaws">OmniJaws</string>
+    <string name="alpha_glance_weather_google">Google</string>
+    <string name="alpha_glance_weather_settings">Weather settings</string>
+    <string name="alpha_glance_weather_settings_summary">Provider, location, units and update interval</string>
+    <string name="alpha_glance_shows">Shows</string>
+    <string name="alpha_glance_calendar">Calendar</string>
+    <string name="alpha_glance_calendar_summary">Events in the next 24 hours</string>
+    <string name="alpha_glance_alarm">Next alarm</string>
+    <string name="alpha_glance_alarm_summary">When the next alarm is less than 12 hours away</string>
+    <string name="alpha_glance_media">Media</string>
+    <string name="alpha_glance_media_summary">What is playing, and songs Now Playing recognises</string>
+    <string name="alpha_glance_other_sources">Other sources</string>
+    <string name="alpha_glance_google">Google Smartspace</string>
+    <string name="alpha_glance_google_summary">Timers, sports, travel and more from Google</string>
+    <string name="alpha_glance_smartspacer">Smartspacer</string>
+    <string name="alpha_glance_smartspacer_summary">Cards from the Smartspacer app</string>
+</resources>

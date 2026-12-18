@@ -24,6 +24,7 @@ import com.android.settingslib.spa.widget.ui.SettingsIcon
 
 object AlphaSettingsPages {
     const val HOME = "AlphaSettings"
+    const val AT_A_GLANCE = "AlphaAtAGlance"
     const val MENU_KEY = "top_level_alpha"
     const val BUTTONS = "AlphaButtons"
     const val BUTTON_BACKLIGHT = "AlphaButtonBacklight"
@@ -40,6 +41,7 @@ object AlphaSettingsPages {
         route in
             setOf(
                 HOME,
+                AT_A_GLANCE,
                 BUTTONS,
                 BUTTON_BACKLIGHT,
                 LIGHTS,
