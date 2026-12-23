@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_island_title">Dynamic island</string>
+    <string name="alpha_island_summary">Live activities around the camera</string>
+    <string name="alpha_island_enable">Use dynamic island</string>
+    <string name="alpha_island_enable_summary">Show music, calls, timers and more in a pill around the camera. Tap it to open, swipe it to switch.</string>
+    <string name="alpha_island_keyguard">Lock screen card</string>
+    <string name="alpha_island_keyguard_summary">Show the current activity as a card under the clock</string>
+    <string name="alpha_island_events">Shows</string>
+    <string name="alpha_island_event_screen_recording">Screen recording and casting</string>
+    <string name="alpha_island_event_audio_recording">Audio recording</string>
+    <string name="alpha_island_event_media">Media</string>
+    <string name="alpha_island_event_call">Calls</string>
+    <string name="alpha_island_event_notification">Notifications</string>
+    <string name="alpha_island_compact_notifications">Compact notifications</string>
+    <string name="alpha_island_compact_notifications_summary">Show an incoming notification on a single line</string>
+    <string name="alpha_island_event_timer">Timers</string>
+    <string name="alpha_island_event_stopwatch">Stopwatch</string>
+    <string name="alpha_island_event_alarm">Alarms</string>
+    <string name="alpha_island_event_charging">Charging</string>
+    <string name="alpha_island_event_bluetooth">Bluetooth devices</string>
+    <string name="alpha_island_event_hotspot">Hotspot</string>
+    <string name="alpha_island_event_ringer">Sound mode</string>
+    <string name="alpha_island_event_vpn">VPN</string>
+    <string name="alpha_island_event_clipboard">Clipboard</string>
+    <string name="alpha_island_event_torch">Torch</string>
+    <string name="alpha_island_event_promoted_ongoing">Ongoing activities</string>
+    <string name="alpha_island_event_sports">Sports scores</string>
+    <string name="alpha_island_event_app_switch">Recent apps</string>
+    <string name="alpha_island_event_biometric_unlock">Unlock</string>
+    <string name="alpha_island_fine_tune">Fit to the camera</string>
+    <string name="alpha_island_offset_x">Move sideways</string>
+    <string name="alpha_island_offset_y">Move up or down</string>
+    <string name="alpha_island_scale_x">Hole width</string>
+    <string name="alpha_island_scale_y">Hole height</string>
+    <string name="alpha_island_reset">Reset fit</string>
+    <string name="alpha_island_reset_summary">Back to the camera\'s own size and place</string>
+</resources>
