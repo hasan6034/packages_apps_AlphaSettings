@@ -15,4 +15,17 @@
     <string name="alpha_smart_pixels_enable">Use Smart Pixels</string>
     <string name="alpha_smart_pixels_enable_summary">Turns off pixels across the screen in an even pattern to save power. The fingerprint sensor\'s area stays lit while it\'s in use.</string>
     <string name="alpha_smart_pixels_percent">Pixels turned off</string>
+    <string name="alpha_misc_privacy">Privacy</string>
+    <string name="alpha_spoof_photos">Google Photos as Pixel</string>
+    <string name="alpha_spoof_photos_summary">Google Photos sees a Pixel XL and offers unlimited backup in original quality</string>
+    <string name="alpha_privacy_camera">Camera and microphone indicator</string>
+    <string name="alpha_privacy_camera_summary">Show a dot in the status bar while an app uses the camera or microphone</string>
+    <string name="alpha_privacy_location">Location indicator</string>
+    <string name="alpha_privacy_location_summary">Show a dot in the status bar while an app uses your location</string>
+    <string name="alpha_privacy_projection">Screen sharing indicator</string>
+    <string name="alpha_privacy_projection_summary">Show a dot in the status bar while the screen is shared or recorded</string>
+    <string name="alpha_rotation_button">Rotation suggestion</string>
+    <string name="alpha_rotation_button_summary">Offer a button to rotate the screen when auto-rotate is off</string>
+    <string name="alpha_screenshot_sound">Screenshot sound</string>
+    <string name="alpha_screenshot_sound_summary">Play the shutter sound when taking a screenshot while the ringer is on</string>
 </resources>

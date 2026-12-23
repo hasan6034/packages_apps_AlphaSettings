@@ -11,4 +11,12 @@
     <string name="alpha_qs_control_centre_description">Resizable controls and media above a separate tile grid</string>
     <string name="alpha_qs_classic">Compact</string>
     <string name="alpha_qs_classic_description">Uniform small tiles with a compact media player</string>
+    <string name="alpha_qs_feedback">Feedback and look</string>
+    <string name="alpha_qs_tile_haptic">Tile vibration</string>
+    <string name="alpha_qs_tile_haptic_summary">Vibrate when a tile is tapped</string>
+    <string name="alpha_qs_slider_haptic">Brightness slider vibration</string>
+    <string name="alpha_qs_slider_haptic_summary">Vibrate while dragging the brightness slider</string>
+    <string name="alpha_qs_blur_intensity">Shade blur</string>
+    <string name="alpha_qs_lockscreen">On the lock screen</string>
+    <string name="alpha_qs_lockscreen_summary">Allow pulling down quick settings while the device is locked</string>
 </resources>

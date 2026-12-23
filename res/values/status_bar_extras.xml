@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_data_disabled_icon">Data disabled indicator</string>
+    <string name="alpha_data_disabled_icon_summary">Show an exclamation mark on the signal icon when mobile data is off</string>
+    <string name="alpha_bluetooth_show_battery">Bluetooth battery level</string>
+    <string name="alpha_bluetooth_show_battery_summary">Show the connected device\'s battery level in the Bluetooth icon</string>
+</resources>

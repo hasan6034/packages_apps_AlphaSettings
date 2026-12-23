@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_lockscreen_title">Lock screen</string>
+    <string name="alpha_lockscreen_summary">Fingerprint, unlock effects and what the lock screen shows</string>
+    <string name="alpha_lockscreen_fingerprint">Fingerprint</string>
+    <string name="alpha_fp_success_vibrate">Vibrate on unlock</string>
+    <string name="alpha_fp_success_vibrate_summary">Vibrate when a fingerprint unlocks the device</string>
+    <string name="alpha_fp_error_vibrate">Vibrate on failure</string>
+    <string name="alpha_fp_error_vibrate_summary">Vibrate when a fingerprint isn\'t recognized</string>
+    <string name="alpha_lockscreen_effects">Effects</string>
+    <string name="alpha_ripple_effect">Unlock ripple</string>
+    <string name="alpha_ripple_effect_summary">Play a ripple when a fingerprint or face unlocks the device</string>
+    <string name="alpha_charging_animation">Charging animation</string>
+    <string name="alpha_charging_animation_summary">Play an animation when a charger is plugged in</string>
+    <string name="alpha_udfps_icon">Fingerprint icon</string>
+    <string name="alpha_udfps_anim">Fingerprint press animation</string>
+    <string name="alpha_udfps_default">Default</string>
+    <string name="alpha_udfps_none">None</string>
+    <string name="alpha_lockscreen_shows">What it shows</string>
+    <string name="alpha_lockscreen_battery_info">Charging details</string>
+    <string name="alpha_lockscreen_battery_info_summary">Show the current, power, voltage and temperature while charging</string>
+    <string name="alpha_lockscreen_show_carrier">Carrier name</string>
+    <string name="alpha_lockscreen_show_carrier_summary">Show the mobile carrier\'s name</string>
+</resources>
