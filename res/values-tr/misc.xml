@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_misc_title">Çeşitli</string>
+    <string name="alpha_misc_summary">Smart Pixels, Oyun alanı ve kenar çubuğu</string>
+    <string name="alpha_misc_system">Sistem</string>
+    <string name="alpha_misc_game_space">Oyun alanı</string>
+    <string name="alpha_misc_game_space_summary">Sürükleyici oyun deneyimi için ek özellikler</string>
+    <string name="alpha_misc_sidebar">Kenar çubuğu</string>
+    <string name="alpha_misc_sidebar_summary">Uygulamaları hızla kayan bir pencerede aç</string>
+    <string name="alpha_smart_pixels_title">Smart Pixels</string>
+    <string name="alpha_smart_pixels_summary_on">Açık, piksellerin %%%1$d kapalı</string>
+    <string name="alpha_smart_pixels_summary_off">Kapalı</string>
+    <string name="alpha_smart_pixels_enable">Smart Pixels\'i kullan</string>
+    <string name="alpha_smart_pixels_enable_summary">Güç tasarrufu için ekran genelinde pikselleri düzenli bir desende kapatır. Parmak izi sensörünün alanı kullanılırken açık kalır.</string>
+    <string name="alpha_smart_pixels_percent">Kapatılan pikseller</string>
+    <string name="alpha_misc_privacy">Gizlilik</string>
+    <string name="alpha_spoof_photos">Google Fotoğraflar\'da Pixel</string>
+    <string name="alpha_spoof_photos_summary">Google Fotoğraflar cihazı Pixel XL olarak görür ve orijinal kalitede sınırsız yedekleme sunar</string>
+    <string name="alpha_privacy_camera">Kamera ve mikrofon göstergesi</string>
+    <string name="alpha_privacy_camera_summary">Bir uygulama kamerayı veya mikrofonu kullanırken durum çubuğunda nokta göster</string>
+    <string name="alpha_privacy_location">Konum göstergesi</string>
+    <string name="alpha_privacy_location_summary">Bir uygulama konumunuzu kullanırken durum çubuğunda nokta göster</string>
+    <string name="alpha_privacy_projection">Ekran paylaşımı göstergesi</string>
+    <string name="alpha_privacy_projection_summary">Ekran paylaşılırken veya kaydedilirken durum çubuğunda nokta göster</string>
+    <string name="alpha_rotation_button">Döndürme önerisi</string>
+    <string name="alpha_rotation_button_summary">Otomatik döndürme kapalıyken ekranı döndürmek için düğme göster</string>
+    <string name="alpha_screenshot_sound">Ekran görüntüsü sesi</string>
+    <string name="alpha_screenshot_sound_summary">Zil sesi açıkken ekran görüntüsü alınca deklanşör sesi çal</string>
+</resources>

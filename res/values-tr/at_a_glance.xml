@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_glance_title">Bir bakışta</string>
+    <string name="alpha_glance_summary">Ana ekranın üstünde hava durumu, etkinlikler, alarmlar ve medya</string>
+    <string name="alpha_glance_weather">Hava durumu</string>
+    <string name="alpha_glance_weather_source">Hava durumu kaynağı</string>
+    <string name="alpha_glance_weather_off">Kapalı</string>
+    <string name="alpha_glance_weather_omnijaws">OmniJaws</string>
+    <string name="alpha_glance_weather_google">Google</string>
+    <string name="alpha_glance_weather_settings">Hava durumu ayarları</string>
+    <string name="alpha_glance_weather_settings_summary">Sağlayıcı, konum, birimler ve güncelleme aralığı</string>
+    <string name="alpha_glance_shows">Gösterilenler</string>
+    <string name="alpha_glance_calendar">Takvim</string>
+    <string name="alpha_glance_calendar_summary">Önümüzdeki 24 saatteki etkinlikler</string>
+    <string name="alpha_glance_alarm">Sonraki alarm</string>
+    <string name="alpha_glance_alarm_summary">Sonraki alarma 12 saatten az kaldığında</string>
+    <string name="alpha_glance_media">Medya</string>
+    <string name="alpha_glance_media_summary">Çalan içerik ve Now Playing\'in tanıdığı şarkılar</string>
+    <string name="alpha_glance_other_sources">Diğer kaynaklar</string>
+    <string name="alpha_glance_google">Google Smartspace</string>
+    <string name="alpha_glance_google_summary">Google\'dan zamanlayıcılar, spor, seyahat ve daha fazlası</string>
+    <string name="alpha_glance_smartspacer">Smartspacer</string>
+    <string name="alpha_glance_smartspacer_summary">Smartspacer uygulamasından kartlar</string>
+</resources>

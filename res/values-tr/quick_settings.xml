@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_qs_summary">Düzen, hızlı aşağı çekme ve parlaklık denetimleri</string>
+    <string name="alpha_qs_layout">Düzen</string>
+    <string name="alpha_qs_layout_search">Varsayılan, Pano veya Kompakt</string>
+    <string name="alpha_qs_current">Varsayılan</string>
+    <string name="alpha_qs_current_description">Küçük ve geniş kutucuklarla standart Android düzeni</string>
+    <string name="alpha_qs_control_centre">Pano</string>
+    <string name="alpha_qs_control_centre_description">Ayrı bir kutucuk ızgarasının üstünde boyutlandırılabilir denetimler ve medya</string>
+    <string name="alpha_qs_classic">Kompakt</string>
+    <string name="alpha_qs_classic_description">Kompakt medya oynatıcıyla tek tip küçük kutucuklar</string>
+    <string name="alpha_qs_feedback">Geri bildirim ve görünüm</string>
+    <string name="alpha_qs_tile_haptic">Kutucuk titreşimi</string>
+    <string name="alpha_qs_tile_haptic_summary">Bir kutucuğa dokunulduğunda titret</string>
+    <string name="alpha_qs_slider_haptic">Parlaklık çubuğu titreşimi</string>
+    <string name="alpha_qs_slider_haptic_summary">Parlaklık çubuğu sürüklenirken titret</string>
+    <string name="alpha_qs_blur_intensity">Panel bulanıklığı</string>
+    <string name="alpha_qs_lockscreen">Kilit ekranında</string>
+    <string name="alpha_qs_lockscreen_summary">Cihaz kilitliyken hızlı ayarların aşağı çekilmesine izin ver</string>
+</resources>

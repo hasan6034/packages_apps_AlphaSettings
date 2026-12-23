@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_island_title">Dinamik ada</string>
+    <string name="alpha_island_summary">Kameranın çevresinde canlı etkinlikler</string>
+    <string name="alpha_island_enable">Dinamik adayı kullan</string>
+    <string name="alpha_island_enable_summary">Müzik, arama, zamanlayıcı ve daha fazlasını kameranın çevresindeki bir hapta göster. Açmak için dokun, geçmek için kaydır.</string>
+    <string name="alpha_island_keyguard">Kilit ekranı kartı</string>
+    <string name="alpha_island_keyguard_summary">Güncel etkinliği saatin altında kart olarak göster</string>
+    <string name="alpha_island_events">Gösterilenler</string>
+    <string name="alpha_island_event_screen_recording">Ekran kaydı ve yayınlama</string>
+    <string name="alpha_island_event_audio_recording">Ses kaydı</string>
+    <string name="alpha_island_event_media">Medya</string>
+    <string name="alpha_island_event_call">Aramalar</string>
+    <string name="alpha_island_event_notification">Bildirimler</string>
+    <string name="alpha_island_compact_notifications">Kompakt bildirimler</string>
+    <string name="alpha_island_compact_notifications_summary">Gelen bildirimi tek satırda göster</string>
+    <string name="alpha_island_event_timer">Zamanlayıcılar</string>
+    <string name="alpha_island_event_stopwatch">Kronometre</string>
+    <string name="alpha_island_event_alarm">Alarmlar</string>
+    <string name="alpha_island_event_charging">Şarj</string>
+    <string name="alpha_island_event_bluetooth">Bluetooth cihazları</string>
+    <string name="alpha_island_event_hotspot">Hotspot</string>
+    <string name="alpha_island_event_ringer">Ses modu</string>
+    <string name="alpha_island_event_vpn">VPN</string>
+    <string name="alpha_island_event_clipboard">Pano</string>
+    <string name="alpha_island_event_torch">Fener</string>
+    <string name="alpha_island_event_promoted_ongoing">Süren etkinlikler</string>
+    <string name="alpha_island_event_sports">Spor skorları</string>
+    <string name="alpha_island_event_app_switch">Son uygulamalar</string>
+    <string name="alpha_island_event_biometric_unlock">Kilit açma</string>
+    <string name="alpha_island_fine_tune">Kameraya uydur</string>
+    <string name="alpha_island_offset_x">Yana kaydır</string>
+    <string name="alpha_island_offset_y">Yukarı veya aşağı kaydır</string>
+    <string name="alpha_island_scale_x">Delik genişliği</string>
+    <string name="alpha_island_scale_y">Delik yüksekliği</string>
+    <string name="alpha_island_reset">Uyumu sıfırla</string>
+    <string name="alpha_island_reset_summary">Kameranın kendi boyutuna ve yerine dön</string>
+</resources>

@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_settings_title">AlphaSettings</string>
+    <string name="alpha_settings_summary">AlphaDroid\'u kişiselleştirin</string>
+    <string name="alpha_settings_visuals_title">Görünüm</string>
+    <string name="alpha_settings_visuals_summary">Tema, düzenler ve durum çubuğu simgeleri</string>
+</resources>

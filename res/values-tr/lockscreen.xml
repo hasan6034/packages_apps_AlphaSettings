@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-FileCopyrightText: 2026 AlphaDroid
+     SPDX-License-Identifier: Apache-2.0 -->
+<resources>
+    <string name="alpha_lockscreen_title">Kilit ekranı</string>
+    <string name="alpha_lockscreen_summary">Parmak izi, kilit açma efektleri ve kilit ekranında gösterilenler</string>
+    <string name="alpha_lockscreen_fingerprint">Parmak izi</string>
+    <string name="alpha_fp_success_vibrate">Kilit açılınca titret</string>
+    <string name="alpha_fp_success_vibrate_summary">Parmak izi cihazın kilidini açtığında titret</string>
+    <string name="alpha_fp_error_vibrate">Hatada titret</string>
+    <string name="alpha_fp_error_vibrate_summary">Parmak izi tanınmadığında titret</string>
+    <string name="alpha_lockscreen_effects">Efektler</string>
+    <string name="alpha_ripple_effect">Kilit açma dalgası</string>
+    <string name="alpha_ripple_effect_summary">Parmak izi veya yüz cihazın kilidini açtığında dalga efekti oynat</string>
+    <string name="alpha_charging_animation">Şarj animasyonu</string>
+    <string name="alpha_charging_animation_summary">Şarj cihazı takıldığında animasyon oynat</string>
+    <string name="alpha_udfps_icon">Parmak izi simgesi</string>
+    <string name="alpha_udfps_anim">Parmak izi basma animasyonu</string>
+    <string name="alpha_udfps_default">Varsayılan</string>
+    <string name="alpha_udfps_none">Yok</string>
+    <string name="alpha_lockscreen_shows">Gösterilenler</string>
+    <string name="alpha_lockscreen_battery_info">Şarj ayrıntıları</string>
+    <string name="alpha_lockscreen_battery_info_summary">Şarj olurken akımı, gücü, voltajı ve sıcaklığı göster</string>
+    <string name="alpha_lockscreen_show_carrier">Operatör adı</string>
+    <string name="alpha_lockscreen_show_carrier_summary">Mobil operatörün adını göster</string>
+</resources>
