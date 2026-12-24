@@ -8,6 +8,8 @@
     <string name="alpha_island_enable_summary">Müzik, arama, zamanlayıcı ve daha fazlasını kameranın çevresindeki bir hapta göster. Açmak için dokun, geçmek için kaydır.</string>
     <string name="alpha_island_keyguard">Kilit ekranı kartı</string>
     <string name="alpha_island_keyguard_summary">Güncel etkinliği saatin altında kart olarak göster</string>
+    <string name="alpha_island_haptic">Dokunma titreşimi</string>
+    <string name="alpha_island_haptic_summary">Hapa dokununca hafif bir tık</string>
     <string name="alpha_island_events">Gösterilenler</string>
     <string name="alpha_island_event_screen_recording">Ekran kaydı ve yayınlama</string>
     <string name="alpha_island_event_audio_recording">Ses kaydı</string>

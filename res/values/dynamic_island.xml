@@ -8,6 +8,8 @@
     <string name="alpha_island_enable_summary">Show music, calls, timers and more in a pill around the camera. Tap it to open, swipe it to switch.</string>
     <string name="alpha_island_keyguard">Lock screen card</string>
     <string name="alpha_island_keyguard_summary">Show the current activity as a card under the clock</string>
+    <string name="alpha_island_haptic">Touch vibration</string>
+    <string name="alpha_island_haptic_summary">A light tick when you tap the pill</string>
     <string name="alpha_island_events">Shows</string>
     <string name="alpha_island_event_screen_recording">Screen recording and casting</string>
     <string name="alpha_island_event_audio_recording">Audio recording</string>
